@@ -19,7 +19,7 @@
     { src: "/assets/real-photos/hq-finished-2.jpg", alt: "Close-up of a bellows convolution with tie-rod restraints" },
     { src: "/assets/real-photos/hq-finished-4.jpg", alt: "Finished bellows with tie-rod restraints, inspection stage" },
     { src: "/assets/real-photos/hq-hose.jpg", alt: "Braided stainless steel metal hose with threaded fittings" },
-    { src: "hq/hq-pipe-installation", alt: "Expansion joint installed on process piping" },
+    { src: "/assets/real-photos/hq-flange-detail.jpg", alt: "Flange detail of a finished expansion joint, flow direction marked" },
     { src: "/assets/real-photos/hq-finished-3.jpg", alt: "Finished metallic bellows unit, close-up" },
     { src: "/assets/real-photos/hinged-expansion-joint.jpg", alt: "Batch of finished hinged expansion joints" },
     { src: "/assets/real-photos/hq-dispatch.jpg", alt: "Rectangular expansion joint wrapped and ready for dispatch" },
