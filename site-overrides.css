@@ -349,8 +349,10 @@ header nav[aria-label="Main"] a,
 .mbr-gallery-grid{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:2.5rem}
 @media(min-width:640px){.mbr-gallery-grid{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:960px){.mbr-gallery-grid{grid-template-columns:repeat(3,1fr)}}
-.mbr-gallery-item{margin:0;border-radius:.5rem;overflow:hidden;background:#eee;aspect-ratio:4/3}
+.mbr-gallery-item{margin:0;border-radius:.5rem;overflow:hidden;background:#fff;border:1px solid #e5e5e5}
+.mbr-gallery-img{aspect-ratio:4/3;overflow:hidden;background:#eee}
 .mbr-gallery-item img{width:100%;height:100%;object-fit:cover;display:block}
+.mbr-gallery-cap{padding:.6rem .85rem;font-size:.8rem;line-height:1.3;color:#6b6b6b;border-top:1px solid #e5e5e5}
 
 /* /clients page: logo grid and plain name lists */
 .mbr-client-logo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(32,33,31,.12);border:1px solid rgba(32,33,31,.12)}
