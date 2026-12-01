@@ -24,6 +24,18 @@
     if (last) nav.insertBefore(a, last); else nav.appendChild(a);
   }
 
+  function buildGalleryLink(nav) {
+    if (nav.querySelector(".mbr-nav-gallery-link")) return;
+    var a = document.createElement("a");
+    a.href = "/gallery";
+    a.className = "mbr-nav-gallery-link underline-offset-[0.3em] hover:underline";
+    a.textContent = "Gallery";
+    if (location.pathname.replace(/\/$/, "") === "/gallery") a.setAttribute("aria-current", "page");
+    var links = nav.querySelectorAll("a");
+    var last = links[links.length - 1];
+    if (last) nav.insertBefore(a, last); else nav.appendChild(a);
+  }
+
   function build(nav) {
     if (nav.querySelector(".mbr-nav-dropdown")) return;
     var wrap = document.createElement("div");
@@ -99,6 +111,7 @@
   function ensure() {
     var navs = document.querySelectorAll('nav[aria-label="Main"]');
     navs.forEach(buildClientsLink);
+    navs.forEach(buildGalleryLink);
     navs.forEach(build);
   }
 
