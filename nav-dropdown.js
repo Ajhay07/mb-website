@@ -6,10 +6,26 @@
 (function () {
   // Tag <html> with a page-specific class so site-overrides.css can scope
   // layout fixes to one page (e.g. hide the About heading only on /studio).
+  function setPageClass() {
+    try {
+      var p = location.pathname
+        .replace(/\/+$/, "")
+        .replace(/\.html$/, "")
+        .replace(/\/index$/, "");
+      var seg = p.split("/").filter(Boolean);
+      var key = "mbr-page-" + (seg.length ? seg.join("-") : "home");
+      // React hydration resets <html> className, so re-apply if missing.
+      if (!document.documentElement.classList.contains(key)) {
+        document.documentElement.classList.add(key);
+      }
+    } catch (e) {}
+  }
+  setPageClass();
   try {
-    var seg = location.pathname.replace(/\/+$/, "").split("/").filter(Boolean);
-    var key = seg.length ? seg.join("-") : "home";
-    document.documentElement.classList.add("mbr-page-" + key);
+    new MutationObserver(setPageClass).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
   } catch (e) {}
 
   var ITEMS = [
@@ -117,6 +133,7 @@
   }
 
   function ensure() {
+    setPageClass();
     var navs = document.querySelectorAll('nav[aria-label="Main"]');
     navs.forEach(buildClientsLink);
     navs.forEach(buildGalleryLink);

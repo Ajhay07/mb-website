@@ -389,17 +389,17 @@ section[aria-labelledby="people-title"] .-mt-4{margin-top:0!important}
 /* /gallery page: simple responsive photo grid */
 .mbr-gallery-grid{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:2.5rem}
 @media(min-width:640px){.mbr-gallery-grid{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:960px){.mbr-gallery-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:960px){.mbr-gallery-grid{grid-template-columns:repeat(4,1fr);gap:.75rem}}
 .mbr-gallery-item{margin:0;border-radius:.5rem;overflow:hidden;background:#fff;border:1px solid #e5e5e5}
 .mbr-gallery-img{aspect-ratio:4/3;overflow:hidden;background:#eee}
 .mbr-gallery-item img{width:100%;height:100%;object-fit:cover;display:block}
 .mbr-gallery-cap{padding:.6rem .85rem;font-size:.8rem;line-height:1.3;color:#6b6b6b;border-top:1px solid #e5e5e5}
 
 /* /clients page: logo grid and plain name lists */
-.mbr-client-logo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(32,33,31,.12);border:1px solid rgba(32,33,31,.12)}
+.mbr-client-logo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0;background:#fff;border:1px solid rgba(32,33,31,.12)}
 @media(min-width:640px){.mbr-client-logo-grid{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:960px){.mbr-client-logo-grid{grid-template-columns:repeat(6,1fr)}}
-.mbr-client-logo{background:#fff;display:flex;align-items:center;justify-content:center;padding:1.25rem;aspect-ratio:2/1}
+.mbr-client-logo{background:#fff;display:flex;align-items:center;justify-content:center;padding:1.25rem;aspect-ratio:2/1;border:1px solid rgba(32,33,31,.08)}
 .mbr-client-logo img{max-width:100%;max-height:48px;width:auto;height:auto;object-fit:contain}
 .mbr-client-list{display:grid;grid-template-columns:1fr;gap:.5rem .75rem;list-style:none;padding:0;color:#555;font-size:.95rem}
 @media(min-width:640px){.mbr-client-list{grid-template-columns:repeat(2,1fr)}}
@@ -409,3 +409,40 @@ section[aria-labelledby="people-title"] .-mt-4{margin-top:0!important}
 /* /leadership page: placeholder avatar, shrunk until real photos are provided */
 .mbr-leader-avatar{max-width:140px;aspect-ratio:1/1;margin:0 auto}
 .mbr-leader-avatar svg{width:34%!important}
+
+/* ==========================================================================
+   Client revision round 2 (scoped per page via mbr-page-* on <html>)
+   ========================================================================== */
+
+/* 2. Home hero title was oversized; bring it down a notch. */
+html.mbr-page-home section[aria-labelledby="hero-title"] h1{
+  font-size:clamp(2.5rem,1rem + 5vw,6rem)!important;
+}
+
+/* 3. About (/studio) hero: drop the big "About" word and present the intro
+   as a centred statement so the block reads balanced instead of a narrow
+   left column with an empty right half. */
+html.mbr-page-studio main h1.text-hero{display:none!important}
+html.mbr-page-studio main > div:first-child{text-align:center}
+html.mbr-page-studio main > div:first-child > p{
+  max-width:34ch!important;margin-left:auto!important;margin-right:auto!important;
+  margin-top:0!important;
+}
+
+/* 4. About (/studio) "From the Fabrication Floor": the text block sat on the
+   left with an empty right half and the 3 photos stacked below. Put the
+   heading + copy in a left column and the photos in a right column so the
+   section reads full. Scoped by :has to that one section (the only
+   main>section whose direct child is the 3-up image grid). */
+@media(min-width:810px){
+  html.mbr-page-studio main > section:has(> div.grid.m\:grid-cols-3){
+    display:grid;grid-template-columns:1.1fr 1fr;column-gap:4rem;align-items:start;
+  }
+  html.mbr-page-studio main > section:has(> div.grid.m\:grid-cols-3) > div.h-px{grid-column:1 / -1}
+  html.mbr-page-studio main > section:has(> div.grid.m\:grid-cols-3) > h2,
+  html.mbr-page-studio main > section:has(> div.grid.m\:grid-cols-3) > p{grid-column:1;max-width:48ch!important}
+  html.mbr-page-studio main > section:has(> div.grid.m\:grid-cols-3) > div.grid{
+    grid-column:2;grid-row:2 / span 3;margin-top:1.5rem!important;
+    grid-template-columns:1fr!important;gap:1rem!important;
+  }
+}
