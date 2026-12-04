@@ -429,20 +429,23 @@ html.mbr-page-studio main > div:first-child > p{
   margin-top:0!important;
 }
 
-/* 4. About (/studio) "From the Fabrication Floor": the text block sat on the
-   left with an empty right half and the 3 photos stacked below. Put the
-   heading + copy in a left column and the photos in a right column so the
-   section reads full. Scoped by :has to that one section (the only
-   main>section whose direct child is the 3-up image grid). */
+/* 4. About (/studio) "From the Fabrication Floor": keep the original
+   top/bottom rhythm (heading + copy on top, the 3 photos full-width below)
+   but fill the empty right of the text row with a second column of supporting
+   copy. The existing paragraph is a hydration-managed LineReveal (word
+   spans), so the right column is added as a CSS pseudo-element rather than
+   by touching that DOM. Scoped by :has to the one section whose direct child
+   is the 3-up image grid. */
 @media(min-width:810px){
-  html.mbr-page-studio main > section:has(> div.grid.m\:grid-cols-3){
-    display:grid;grid-template-columns:1.1fr 1fr;column-gap:4rem;align-items:start;
+  html.mbr-page-studio main > section:has(> div.grid.m\:grid-cols-3) > p{
+    max-width:none!important;column-count:2;column-gap:3.5rem;
   }
-  html.mbr-page-studio main > section:has(> div.grid.m\:grid-cols-3) > div.h-px{grid-column:1 / -1}
-  html.mbr-page-studio main > section:has(> div.grid.m\:grid-cols-3) > h2,
-  html.mbr-page-studio main > section:has(> div.grid.m\:grid-cols-3) > p{grid-column:1;max-width:48ch!important}
-  html.mbr-page-studio main > section:has(> div.grid.m\:grid-cols-3) > div.grid{
-    grid-column:2;grid-row:2 / span 3;margin-top:1.5rem!important;
-    grid-template-columns:1fr!important;gap:1rem!important;
+  html.mbr-page-studio main > section:has(> div.grid.m\:grid-cols-3) > p::after{
+    content:" Forming, rolling, welding and final inspection all happen under one roof at our Oragadam works. Every bellows is formed on dedicated tooling to qualified procedures, then hydrostatically and dye-penetrant tested and dimensionally checked before the unit is cleared for dispatch.";
   }
 }
+
+/* Home hero: the factory signboard sits high in the frame and, at wide/short
+   viewports, its top slipped under the fixed navbar. Shift the crop to show
+   more of the upper image so the "MB" signboard always clears the navbar. */
+html.mbr-page-home section[aria-labelledby="hero-title"] img{object-position:50% 30%!important}
