@@ -364,3 +364,7 @@ header nav[aria-label="Main"] a,
 @media(min-width:640px){.mbr-client-list{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:960px){.mbr-client-list{grid-template-columns:repeat(3,1fr)}}
 .mbr-client-list li{padding:.6rem 0;border-bottom:1px solid rgba(32,33,31,.1)}
+
+/* /leadership page: placeholder avatar, shrunk until real photos are provided */
+.mbr-leader-avatar{max-width:140px;aspect-ratio:1/1;margin:0 auto}
+.mbr-leader-avatar svg{width:34%!important}
