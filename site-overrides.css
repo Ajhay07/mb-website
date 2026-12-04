@@ -222,6 +222,14 @@ section[aria-labelledby="next-title"]{display:none!important}
 /* Smaller, less dominant images across the products listing and product pages;
    more room is given to the expanded written content instead. */
 section[aria-roledescription="carousel"]{height:46svh!important;min-height:340px!important}
+/* On phones this hero carousel still looked oversized relative to the
+   screen, with its large caption heading crowding the image and controls
+   in a tight overlay. Shrink it further and shrink the heading to match,
+   mobile only. */
+@media(max-width:767px){
+  section[aria-roledescription="carousel"]{height:34svh!important;min-height:260px!important}
+  section[aria-roledescription="carousel"] h2{font-size:1.5rem!important;line-height:1.15!important}
+}
 div[class*="l:grid-cols-4"][class*="gap-y-14"]{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 div[class*="l:grid-cols-4"][class*="gap-y-14"] [class*="aspect-[4/5]"]{aspect-ratio:3/2!important}
 @media(max-width:1023px){div[class*="l:grid-cols-4"][class*="gap-y-14"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
@@ -292,7 +300,18 @@ html{scrollbar-width:thin;scrollbar-color:rgba(32,33,31,.35) transparent}
 /* Brand name in the header is long ("MB Metallic Bellows Private Limited") -
    shrink it on narrow screens so it doesn't wrap to 4-5 lines beside the nav. */
 @media (max-width:767px){
-  header a[href="/"].font-display.text-lead{font-size:1.05rem;line-height:1.25;max-width:60%}
+  /* The brand name is long enough that, combined with the logo icon in the
+     same flex row, it used to wrap across 4-5 lines on narrow phones. Since
+     the header is laid out as a CSS grid with the nav in a second column
+     aligned to baseline, that multi-line wrap pushed the nav links to
+     overlap visually with the wrapped text and made the logo icon look like
+     it had disappeared behind it. Switch to a simple stacked column layout
+     on mobile instead: logo row on its own line (name truncated to one
+     line, never wrapping), nav row below it allowed to wrap freely. */
+  header > div.grid{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:.6rem!important}
+  header a[href="/"].font-display.text-lead{font-size:1.05rem;line-height:1.25;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  header a[href="/"].font-display.text-lead span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;max-width:62vw}
+  header nav[aria-label="Main"]{flex-wrap:wrap;justify-content:flex-start!important;width:100%}
 }
 
 /* Footer wordmark: "MB Metallic Bellows Pvt Ltd" is much longer than the
@@ -344,6 +363,15 @@ header nav[aria-label="Main"] a,
 /* MB logo badge beside the client-ribbon heading */
 .mbr-head-row{display:flex;align-items:center;gap:.75rem}
 .mbr-head-logo{flex-shrink:0;border-radius:4px;background:#fff;object-fit:cover}
+
+/* About page: the scattered/rotated photo strip (an animated marquee of
+   small tilted photo tiles) was tuned for the template's own near-square
+   placeholder images. With our real photos (mixed portrait/landscape
+   aspect ratios) the tiles render at inconsistent sizes and overlap each
+   other messily. The strip is purely decorative, so hide it rather than
+   try to retune the animation's sizing math for arbitrary aspect ratios. */
+section[aria-labelledby="people-title"] .relative.overflow-hidden{display:none!important}
+section[aria-labelledby="people-title"] .-mt-4{margin-top:0!important}
 
 /* /gallery page: simple responsive photo grid */
 .mbr-gallery-grid{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:2.5rem}
