@@ -4,6 +4,14 @@
    pages since we only ever add a sibling node, never touch existing
    nodes), so a single DOM insertion here is reliable sitewide. */
 (function () {
+  // Tag <html> with a page-specific class so site-overrides.css can scope
+  // layout fixes to one page (e.g. hide the About heading only on /studio).
+  try {
+    var seg = location.pathname.replace(/\/+$/, "").split("/").filter(Boolean);
+    var key = seg.length ? seg.join("-") : "home";
+    document.documentElement.classList.add("mbr-page-" + key);
+  } catch (e) {}
+
   var ITEMS = [
     { label: "Design and Engineering", href: "/engineering/design-and-engineering" },
     { label: "Manufacturing, Welding and Testing", href: "/engineering/manufacturing-welding-and-testing" },

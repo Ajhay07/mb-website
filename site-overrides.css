@@ -356,8 +356,21 @@ header a[href="/"] img{
    lines; keep nav items on one line each regardless of width. */
 header nav[aria-label="Main"] a,
 .mbr-nav-dropdown-btn{white-space:nowrap}
-@media(min-width:810px) and (max-width:1279px){
-  header a[href="/"] span{font-size:.8rem;line-height:1.2;max-width:14ch}
+/* Keep the brand wordmark on a single line at all widths >=768px so the
+   logo icon never ends up cramped beside a 3-4 line text block (which read
+   as "the logo is hidden"). Between 768 and 1300 there isn't room for the
+   full brand name AND the centred tagline AND all nav links, so drop the
+   secondary tagline there and shrink the wordmark to fit one line. */
+@media(min-width:768px){
+  header a[href="/"] span{white-space:nowrap}
+}
+@media(min-width:768px) and (max-width:1300px){
+  header p.hidden.m\:block{display:none!important}
+  header a[href="/"] span{font-size:.95rem;line-height:1.2}
+}
+@media(min-width:810px) and (max-width:1100px){
+  header a[href="/"] span{font-size:.82rem}
+  header nav[aria-label="Main"]{gap:1rem!important}
 }
 
 /* MB logo badge beside the client-ribbon heading */
