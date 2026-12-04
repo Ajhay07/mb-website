@@ -449,3 +449,8 @@ html.mbr-page-studio main > div:first-child > p{
    viewports, its top slipped under the fixed navbar. Shift the crop to show
    more of the upper image so the "MB" signboard always clears the navbar. */
 html.mbr-page-home section[aria-labelledby="hero-title"] img{object-position:50% 30%!important}
+
+/* Clients page: a handful of recognizable clients don't have a logo image
+   on file; show their name as a styled wordmark tile (same tile size as the
+   logo grid) instead of leaving the row short or using a fabricated image. */
+.mbr-client-wordmark{font-weight:700;font-size:1rem;letter-spacing:-.01em;color:#20211f;text-align:center;line-height:1.2}
